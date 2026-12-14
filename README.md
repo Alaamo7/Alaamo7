@@ -4,7 +4,7 @@
 
 **Senior IT professional | IT infrastructure and networking | AI and automation | Cairo, Egypt**
 
-[![McKinsey.org Forward Program](https://images.credly.com/size/340x340/images/94f4180f-4139-4529-9cd1-c5ae95b12f5f/blob)](https://www.credly.com/badges/e24b90f9-ba6f-43b2-9474-2ab708c45793/public)
+[<img src="https://images.credly.com/size/220x220/images/94f4180f-4139-4529-9cd1-c5ae95b12f5f/blob" alt="McKinsey.org Forward Program" width="160">](https://www.credly.com/badges/e24b90f9-ba6f-43b2-9474-2ab708c45793/public)
 
 **McKinsey.org Forward Program** (McKinsey.org, issued December 2026). [Verify this credential on Credly](https://www.credly.com/badges/e24b90f9-ba6f-43b2-9474-2ab708c45793/public).
 
