@@ -14,7 +14,7 @@
 
 ## Environment
 
-- Platform: shared Windows admissions station.
+- Platform: a personal Windows device used as a shared admissions station. The operator confirmed it was not joined to an Active Directory or Azure AD domain and was not enrolled in device management.
 - Operating system: Windows 10 Pro was specified in the kiosk brief; the installed build was not recorded.
 - Browser: Microsoft Edge. The Edge version was not recorded.
 - Accounts: a local standard kiosk user and a separate administrator. The administrator needed to retain normal browser access.
@@ -22,7 +22,7 @@
 
 ## Problem
 
-The station needed to open the admissions form for visitors without offering general Edge browsing. The first registry change affected the administrator instead: the operator reported that browsing was restricted on the administrator account but still available on the kiosk account. A direct policy write as the kiosk user returned `Access is denied`. After the page could open under the kiosk account, the embedded form still needed a separate allowlist exception.
+The station was intended for admissions only, with other apps and activity blocked. This case establishes the restriction on Edge browsing; it does not establish that the entire device was locked to one app. The first registry change affected the administrator instead: the operator reported that browsing was restricted on the administrator account but still available on the kiosk account. A direct policy write as the kiosk user returned `Access is denied`. After the page could open under the kiosk account, the embedded form still needed a separate allowlist exception.
 
 ## Evidence collected
 
@@ -57,7 +57,7 @@ The page's URL was reachable while unrelated sites were blocked. The remaining f
 2. Separated the unwanted administrator restriction from the standard user's missing policy. The goal was to restore the administrator's normal browsing without removing unrelated controls.
 3. From an elevated Command Prompt, targeted the signed-out user's `NTUSER.DAT` with `reg load` under a temporary `HKEY_USERS` key. This makes the target explicit rather than depending on the administrator's `HKCU`.
 4. Under `SOFTWARE\Policies\Microsoft\Edge` in the loaded hive, set `URLBlocklist` to `*` and allowed the admissions site through `URLAllowlist`. Both are lists stored as numbered `REG_SZ` values under their respective registry subkeys.
-5. Set `RestoreOnStartup` to `4` (`REG_DWORD`), put the admission URL into `RestoreOnStartupURLs` as a numbered `REG_SZ` value, and specified the URL for `NewTabPageLocation` (`REG_SZ`). Unload the user hive with `reg unload` before signing in to test.
+5. Startup and new-tab settings were explored separately, but the Windows device was unmanaged, so the documented policies were not available for this setup. On supported managed Windows devices, `RestoreOnStartup` set to 4 (`REG_DWORD`) and a numbered `REG_SZ` value in `RestoreOnStartupURLs` can specify which URL opens at launch. `NewTabPageLocation` (`REG_SZ`) is a separate option. Unload the kiosk user hive with `reg unload` before signing in to test.
 6. Added the embedded form's host to the allowlist once the landing page and restricted browsing worked. A new deployment can start with the specific HTTPS host or path needed and widen only if testing shows it is required.
 
 ## Root cause
@@ -68,13 +68,13 @@ The page's URL was reachable while unrelated sites were blocked. The remaining f
 
 - Scoped the mandatory Edge settings to the standard user's profile through its offline hive.
 - Kept the default URL block and made exceptions for the admissions site and the form dependency rather than turning off filtering.
-- Set the admissions page as the Edge startup destination and included the same destination in the new-tab configuration.
+- The verified fix was the per-user URL blocklist and allowlist. Although Edge opened directly to the form, that was not attributed to the managed-device startup policies.
 
 ## Verification
 
 The operator confirmed that:
 
-- Signing in as the kiosk user entered directly into the admissions form.
+- Edge opened directly to the admissions form under the kiosk account. The opening behavior was observed, but its cause was not established.
 - The embedded form opened normally after the provider exception.
 - Unrelated sites remained blocked for the kiosk user after the exception.
 - In a separate check under the administrator account, the pages tested opened normally; the browsing restriction did not affect that account.
@@ -93,6 +93,7 @@ For a repeat deployment, run those checks separately and inspect `edge://policy`
 
 ## Remaining limitations
 
+- On Windows, Microsoft documents these [startup](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/restoreonstartup), [startup URL list](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/restoreonstartupurls), and [new-tab](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/newtabpagelocation) policies as available only on instances joined to Active Directory or Azure AD, or enrolled in device management. The operator confirmed that this device was unmanaged. The fact that the form opened directly does not establish that any of these policies took effect.
 - The confirmation did not separately mention opening a brand-new tab or submitting a test application. Those are distinct from the confirmed startup and display behavior.
 - The incident documents Edge policy, not a full Windows Assigned Access acceptance test. Edge policies do not, by themselves, prevent access to other applications.
 - The operator photos are cropped. They do not show the embedded form or the administrator session. Internal account names and live admissions URLs are omitted from this public copy.
