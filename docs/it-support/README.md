@@ -8,7 +8,7 @@ This lab is designed to demonstrate troubleshooting discipline rather than a lis
 
 ### Current verified evidence
 
-The current documented portfolio contains six real-world troubleshooting cases:
+The current documented portfolio contains seven real-world troubleshooting cases:
 
 1. **Autodesk 3ds Max startup failure** — isolated and resolved by resetting a corrupted Windows user profile instead of reinstalling the application or operating system.
 2. **Redragon USB flash recovery** — controller/NAND-level recovery using FirstChip tooling, followed by a full H2testw write/read verification.
@@ -16,6 +16,7 @@ The current documented portfolio contains six real-world troubleshooting cases:
 4. **HP Chromebook 14 G6 Windows conversion** — MrChromebox Full ROM UEFI, USB-PD troubleshooting, and Hardware-ID-based driver analysis.
 5. **The Sims 4 startup failure** — isolated to a user-data/version mismatch and corrected without an unnecessary full reinstall.
 6. **Windows 10 Cairo time-zone + NTP + permission recovery** — restored `w32time` synchronization, validated NTP/UDP 123, and recovered a greyed-out time-zone selector by correcting the effective `SeTimeZonePrivilege` user right. [Read the evidence-backed case](windows-10-timezone-ntp-permission-case.md).
+7. **Microsoft Edge admissions kiosk lockdown**: scoped policy changes to the standard user’s Windows profile. The operator confirmed that the form opened directly, the embed loaded, and unrelated sites stayed blocked. [Read the case](edge-admissions-kiosk-case.md).
 
 Read the consolidated cases: [IT + AI-Assisted Troubleshooting Case Studies](../it-ai-case-studies.md).
 
@@ -99,3 +100,4 @@ The next useful additions are:
 6. Monitoring and escalation examples.
 
 The long-term target is a dedicated `Alaamo7/it-support-lab` repository after the lab has enough independently testable content to justify a separate project.
+
